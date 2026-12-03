@@ -60,7 +60,8 @@ local cookingTrainers = {
     Horde = { orgrimmar, "The Drag", npc = "Zamja" },
 }
 
--- Destinations must teach the next rank. When listing several, put the default first.
+-- Destinations must teach the next rank. The neutral list is available to either faction.
+-- When listing several destinations, put the default first.
 addon.training = {
     [186] = { -- Mining
         allRanks = { locations = {
@@ -68,6 +69,9 @@ addon.training = {
                 { stormwind, "Dwarven District", npc = "Gelman Stonehand" },
                 geofram,
                 { loch, "Thelsamar", npc = "Brock Stoneseeker" },
+                { dunMorogh, "Gol'Bolar Quarry", npc = "Dank Drizzlecut" },
+                { dunMorogh, "Steelgrill's Depot", npc = "Yarr Hammerstone" },
+                { duskwood, "Darkshire", npc = "Matt Johnson" },
             },
             Horde = {
                 { orgrimmar, "Valley of Honor", npc = "Makaru" },
@@ -82,12 +86,21 @@ addon.training = {
                 { stormwind, "Mage Quarter", npc = "Tannysa" },
                 { ironforge, "The Great Forge", npc = "Reyna Stonebranch" },
                 { darnassus, "The Temple Gardens", npc = "Firodren Mooncaller" },
+                { redridge, npc = "Alma Jainrose" },
+                { loch, "Thelsamar", npc = "Kali Healtouch" },
+                { teldrassil, "Dolanaar", npc = "Malorne Bladeleaf" },
+                { wetlands, "Menethil Harbor", npc = "Telurinon Moonshadow" },
+                { elwynn, "Goldshire", npc = "Herbalist Pomeroy" },
+                { stormwind, "The Park", npc = "Shylamiir" },
             },
             Horde = {
                 { orgrimmar, "The Drag", npc = "Jandi" },
                 { thunderBluff, "Middle Rise", npc = "Komin Winterhoof" },
                 { undercity, "The Apothecarium", npc = "Martha Alliestar" },
+                { stranglethorn, "Grom'gol Base Camp", npc = "Angrun" },
+                { feralas, "Camp Mojache", npc = "Ruw" },
             },
+            neutral = { { stranglethorn, "Booty Bay", npc = "Flora Silverwind" } },
         } },
     },
     [393] = { -- Skinning
@@ -96,33 +109,49 @@ addon.training = {
                 { stormwind, "Old Town", npc = "Maris Granger" },
                 { ironforge, "The Great Forge", npc = "Balthus Stoneflayer" },
                 { darnassus, "Craftsmen's Terrace", npc = "Eladriel" },
+                { elwynn, "Goldshire", npc = "Helene Peltskinner" },
             },
             Horde = {
                 { orgrimmar, "The Drag", npc = "Thuwd" },
                 { thunderBluff, npc = "Mooranta" },
                 { undercity, "Rogues' Quarter", npc = "Killian Hagey" },
+                { tirisfal, npc = "Rand Rhobart" },
             },
         } },
     },
     [171] = { -- Alchemy
-        [75] = {
-            Alliance = { stormwind, "Mage Quarter", npc = "Lilyssia Nightbreeze" },
-            Horde = { orgrimmar, "The Drag", npc = "Yelmak" },
-        },
-        [150] = {
-            Alliance = { darnassus, "Craftsmen's Terrace", npc = "Ainethil" },
-            Horde = { undercity, "The Apothecarium", npc = "Doctor Herbert Halsey" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { stormwind, "Mage Quarter", npc = "Lilyssia Nightbreeze" },
+                { ironforge, "Tinker Town", npc = "Tally Berryfizz" },
+            },
+            Horde = { { orgrimmar, "The Drag", npc = "Yelmak" } },
+            neutral = { { stranglethorn, "Booty Bay", npc = "Jaxin Chong" } },
+        } },
+        [150] = { locations = {
+            Alliance = {
+                { darnassus, "Craftsmen's Terrace", npc = "Ainethil" },
+                { feralas, "Feathermoon Stronghold", npc = "Kylanna Windwhisper" },
+            },
+            Horde = {
+                { undercity, "The Apothecarium", npc = "Doctor Herbert Halsey" },
+                { swampOfSorrows, "Stonard", npc = "Rogvar" },
+            },
+        } },
         [225] = {
             Alliance = { feralas, "Feathermoon Stronghold", npc = "Kylanna Windwhisper" },
             Horde = { swampOfSorrows, "Stonard", npc = "Rogvar" },
         },
     },
     [164] = { -- Blacksmithing
-        [75] = {
-            Alliance = { stormwind, "Dwarven District", npc = "Therum Deepforge" },
-            Horde = { orgrimmar, "Valley of Honor", npc = "Snarl" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { stormwind, "Dwarven District", npc = "Therum Deepforge" },
+                { ironforge, "The Great Forge", npc = "Rotgath Stonebeard" },
+                { duskwood, "Darkshire", npc = "Clarise Gnarltree" },
+            },
+            Horde = { { orgrimmar, "Valley of Honor", npc = "Snarl" } },
+        } },
         [150] = {
             Alliance = { ironforge, "The Great Forge", npc = "Bengus Deepforge" },
             Horde = { orgrimmar, "Valley of Honor", npc = "Saru Steelfury" },
@@ -130,10 +159,19 @@ addon.training = {
         [225] = { location = { stranglethorn, "Booty Bay", npc = "Brikk Keencraft" } },
     },
     [333] = { -- Enchanting
-        [75] = {
-            Alliance = { stormwind, "The Canals", npc = "Lucan Cordell" },
-            Horde = { orgrimmar, "The Drag", npc = "Godan" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { stormwind, "The Canals", npc = "Lucan Cordell" },
+                { ironforge, "The Great Forge", npc = "Gimble Thistlefuzz" },
+                { darnassus, "Craftsmen's Terrace", npc = "Taladan" },
+                { feralas, "Feathermoon Stronghold", npc = "Xylinnia Starshine" },
+            },
+            Horde = {
+                { orgrimmar, "The Drag", npc = "Godan" },
+                { undercity, "The Apothecarium", npc = "Lavinia Crowe" },
+                { thunderBluff, npc = "Teg Dawnstrider" },
+            },
+        } },
         [150] = {
             Alliance = { elwynn, "Tower of Azora", npc = "Kitta Firewind" },
             Horde = { stonetalon, "Sun Rock Retreat", npc = "Hgarth" },
@@ -141,10 +179,14 @@ addon.training = {
         [225] = { location = { badlands, "Uldaman", npc = "Annora" } },
     },
     [202] = { -- Engineering
-        [75] = {
-            Alliance = { ironforge, "Tinker Town", npc = "Trixie Quikswitch" },
-            Horde = { orgrimmar, "Valley of Honor", npc = "Nogg" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { ironforge, "Tinker Town", npc = "Trixie Quikswitch" },
+                springspindle,
+                { duskwood, "Darkshire", npc = "Finbus Geargrind" },
+            },
+            Horde = { { orgrimmar, "Valley of Honor", npc = "Nogg" } },
+        } },
         [150] = {
             Alliance = springspindle,
             Horde = { orgrimmar, "Valley of Honor", npc = "Roxxik" },
@@ -152,10 +194,16 @@ addon.training = {
         [225] = { location = { tanaris, "Gadgetzan", npc = "Buzzek Bracketswing" } },
     },
     [165] = { -- Leatherworking
-        [75] = {
-            Alliance = { stormwind, "Old Town", npc = "Simon Tanner" },
-            Horde = { orgrimmar, "The Drag", npc = "Karolek" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { stormwind, "Old Town", npc = "Simon Tanner" },
+                { ironforge, "The Great Forge", npc = "Fimble Finespindle" },
+            },
+            Horde = {
+                { orgrimmar, "The Drag", npc = "Karolek" },
+                { stranglethorn, "Grom'gol Base Camp", npc = "Brawn" },
+            },
+        } },
         [150] = {
             Alliance = { darnassus, "Craftsmen's Terrace", npc = "Telonis" },
             Horde = { thunderBluff, "Middle Rise", npc = "Una" },
@@ -166,10 +214,17 @@ addon.training = {
         },
     },
     [197] = { -- Tailoring
-        [75] = {
-            Alliance = { stormwind, "Mage Quarter", npc = "Lawrence Schneider" },
-            Horde = { orgrimmar, "The Drag", npc = "Magar" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { stormwind, "Mage Quarter", npc = "Sellandus" },
+                { ironforge, "The Great Forge", npc = "Jormund Stonebrow" },
+            },
+            Horde = {
+                { orgrimmar, "The Drag", npc = "Magar" },
+                { thunderBluff, npc = "Tepa" },
+            },
+            neutral = { { stranglethorn, "Booty Bay", npc = "Grarnik Goodstitch" } },
+        } },
         [150] = {
             Alliance = { stormwind, "Mage Quarter", npc = "Georgio Bolero" },
             Horde = { undercity, "Magic Quarter", npc = "Josef Gregorian" },
@@ -180,15 +235,30 @@ addon.training = {
         },
     },
     [356] = { -- Fishing
-        [75] = {
-            Alliance = { stormwind, "The Canals", npc = "Arnold Leland" },
-            Horde = { orgrimmar, "Valley of Honor", npc = "Lumak" },
-        },
+        [75] = { locations = {
+            Alliance = {
+                { stormwind, "The Canals", npc = "Arnold Leland" },
+                { elwynn, "Crystal Lake", npc = "Lee Brown" },
+                { redridge, "Lakeshire", npc = "Matthew Hooper" },
+            },
+            Horde = { { orgrimmar, "Valley of Honor", npc = "Lumak" } },
+        } },
         [150] = { action = "Buy Expert Fishing - The Bass and You", location = bootyBay },
         [225] = { action = "Complete Nat Pagle, Angler Extreme", location = { dustwallow } },
     },
     [185] = { -- Cooking
-        [75] = cookingTrainers,
+        [75] = { locations = {
+            Alliance = {
+                cookingTrainers.Alliance,
+                { elwynn, "Goldshire", npc = "Tomas" },
+                { redridge, "Lakeshire", npc = "Crystal Boughman" },
+            },
+            Horde = {
+                cookingTrainers.Horde,
+                { stranglethorn, "Grom'gol Base Camp", npc = "Mudduk" },
+                { arathi, "Hammerfall", npc = "Slagg" },
+            },
+        } },
         [150] = {
             action = "Buy Expert Cookbook",
             Alliance = { ashenvale, "Silverwind Refuge" }, Horde = { desolace, "Shadowprey Village" },
@@ -196,7 +266,10 @@ addon.training = {
         [225] = { action = "Complete Clamlette Surprise", location = gadgetzan },
     },
     [129] = { -- First Aid
-        [75] = firstAidTrainers,
+        [75] = { locations = {
+            Alliance = { firstAidTrainers.Alliance, { elwynn, "Goldshire", npc = "Michelle Belle" } },
+            Horde = { firstAidTrainers.Horde },
+        } },
         [150] = {
             action = "Buy Expert First Aid - Under Wraps", Alliance = firstAidManuals.Alliance,
             Horde = firstAidManuals.Horde,

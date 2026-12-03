@@ -6,22 +6,22 @@ Both factions use the same leveling brackets and gathering zone lists. The toolt
 
 ## Rank caps and faction options
 
-At a trained cap of 75, 150, or 225, the tooltip shows how to unlock the next rank. Where two destinations are listed below, the order is Alliance / Horde. A single destination applies to both factions. Mining, Herbalism, and Skinning offer several trainer choices per faction, ranked by proximity.
+At a trained cap of 75, 150, or 225, the tooltip shows how to unlock the next rank. Where two destinations are separated by a slash, the order is Alliance / Horde. Neutral trainers are available to either faction. The addon prefers an eligible trainer in your current zone, then ranks other options by straight-line distance. Apprentice-only and specialization trainers do not unlock these ranks.
 
 | Profession | At 75 · Journeyman | At 150 · Expert | At 225 · Artisan |
 | --- | --- | --- | --- |
-| [Alchemy](#alchemy) | Lilyssia Nightbreeze / Yelmak | Ainethil / Doctor Herbert Halsey | Kylanna Windwhisper / Rogvar |
-| [Blacksmithing](#blacksmithing) | Therum Deepforge / Snarl | Bengus Deepforge / Saru Steelfury | Brikk Keencraft |
-| [Enchanting](#enchanting) | Lucan Cordell / Godan | Kitta Firewind / Hgarth | Annora in Uldaman |
-| [Engineering](#engineering) | Trixie Quikswitch / Nogg | Springspindle Fizzlegear / Roxxik | Buzzek Bracketswing |
-| [Leatherworking](#leatherworking) | Simon Tanner / Karolek | Telonis / Una | Drakk Stonehand / Hahrana Ironhide |
-| [Tailoring](#tailoring) | Lawrence Schneider / Magar | Georgio Bolero / Josef Gregorian | Timothy Worthington / Daryl Stack |
+| [Alchemy](#alchemy) | Lilyssia Nightbreeze, Tally Berryfizz / Yelmak. Neutral: Jaxin Chong | Ainethil, Kylanna Windwhisper / Doctor Herbert Halsey, Rogvar | Kylanna Windwhisper / Rogvar |
+| [Blacksmithing](#blacksmithing) | Therum Deepforge, Rotgath Stonebeard, Clarise Gnarltree / Snarl | Bengus Deepforge / Saru Steelfury | Brikk Keencraft |
+| [Enchanting](#enchanting) | Lucan Cordell, Gimble Thistlefuzz, Taladan, Xylinnia Starshine / Godan, Lavinia Crowe, Teg Dawnstrider | Kitta Firewind / Hgarth | Annora in Uldaman |
+| [Engineering](#engineering) | Trixie Quikswitch, Springspindle Fizzlegear, Finbus Geargrind / Nogg | Springspindle Fizzlegear / Roxxik | Buzzek Bracketswing |
+| [Leatherworking](#leatherworking) | Simon Tanner, Fimble Finespindle / Karolek, Brawn | Telonis / Una | Drakk Stonehand / Hahrana Ironhide |
+| [Tailoring](#tailoring) | Sellandus, Jormund Stonebrow / Magar, Tepa. Neutral: Grarnik Goodstitch | Georgio Bolero / Josef Gregorian | Timothy Worthington / Daryl Stack |
 | [Mining](#mining) | See trainer list below | See trainer list below | See trainer list below |
 | [Herbalism](#herbalism) | See trainer list below | See trainer list below | See trainer list below |
 | [Skinning](#skinning) | See trainer list below | See trainer list below | See trainer list below |
-| [Fishing](#fishing) | Arnold Leland / Lumak | Expert Fishing book in Booty Bay | Nat Pagle, Angler Extreme |
-| [Cooking](#cooking) | Stephen Ryback / Zamja | Expert Cookbook in Silverwind Refuge / Shadowprey Village | Clamlette Surprise |
-| [First Aid](#first-aid) | Shaina Fuller / Arnok | Expert First Aid book in Stromgarde Keep / Brackenwall Village | Triage in Theramore / Hammerfall |
+| [Fishing](#fishing) | Arnold Leland, Lee Brown, Matthew Hooper / Lumak | Expert Fishing book in Booty Bay | Nat Pagle, Angler Extreme |
+| [Cooking](#cooking) | Stephen Ryback, Tomas, Crystal Boughman / Zamja, Mudduk, Slagg | Expert Cookbook in Silverwind Refuge / Shadowprey Village | Clamlette Surprise |
+| [First Aid](#first-aid) | Shaina Fuller, Michelle Belle / Arnok | Expert First Aid book in Stromgarde Keep / Brackenwall Village | Triage in Theramore / Hammerfall |
 
 **Shared starter zones** · Zephras Isle, Elwynn Forest, Dun Morogh, Teldrassil, Durotar, Mulgore, Tirisfal Glades.
 
@@ -179,7 +179,7 @@ At a trained cap of 75, 150, or 225, the tooltip shows how to unlock the next ra
 | 245–275 | Small Thorium Vein | Un'Goro Crater, Silithus, Burning Steppes, Winterspring |
 | 275–300 | Rich Thorium Vein | Winterspring, Eastern Plaguelands, Azshara, Silithus, Burning Steppes |
 
-**Trainer choices** · Alliance: Gelman Stonehand (Stormwind), Geofram Bouldertoe (Ironforge), Brock Stoneseeker (Loch Modan). Horde: Makaru (Orgrimmar), Brek Stonehoof (Thunder Bluff), Brom Killian (Undercity).
+**Trainer choices** · Alliance: Gelman Stonehand (Stormwind), Geofram Bouldertoe (Ironforge), Brock Stoneseeker (Loch Modan), Dank Drizzlecut and Yarr Hammerstone (Dun Morogh), Matt Johnson (Duskwood). Horde: Makaru (Orgrimmar), Brek Stonehoof (Thunder Bluff), Brom Killian (Undercity).
 
 ### Smelting option
 
@@ -206,7 +206,7 @@ Mine from 140 to 155, then switch to Gold if you want to keep smelting for skill
 | 230–270 | Sungrass | The Hinterlands, Feralas |
 | 270–300 | Dreamfoil | Eastern Plaguelands, Felwood |
 
-**Trainer choices** · Alliance: Tannysa (Stormwind), Reyna Stonebranch (Ironforge), Firodren Mooncaller (Darnassus). Horde: Jandi (Orgrimmar), Komin Winterhoof (Thunder Bluff), Martha Alliestar (Undercity).
+**Trainer choices** · Alliance: Tannysa and Shylamiir (Stormwind), Reyna Stonebranch (Ironforge), Firodren Mooncaller (Darnassus), Alma Jainrose (Redridge Mountains), Kali Healtouch (Loch Modan), Malorne Bladeleaf (Teldrassil), Telurinon Moonshadow (Wetlands), Herbalist Pomeroy (Elwynn Forest). Horde: Jandi (Orgrimmar), Komin Winterhoof (Thunder Bluff), Martha Alliestar (Undercity), Angrun (Stranglethorn Vale), Ruw (Feralas). Neutral: Flora Silverwind (Booty Bay).
 
 ## Skinning
 
@@ -221,7 +221,7 @@ Mine from 140 to 155, then switch to Gold if you want to keep smelting for skill
 | 250–275 | level 50 beasts | Un'Goro Crater, Felwood |
 | 275–300 | level 55 beasts | Western Plaguelands, Winterspring |
 
-**Trainer choices** · Alliance: Maris Granger (Stormwind), Balthus Stoneflayer (Ironforge), Eladriel (Darnassus). Horde: Thuwd (Orgrimmar), Mooranta (Thunder Bluff), Killian Hagey (Undercity).
+**Trainer choices** · Alliance: Maris Granger (Stormwind), Balthus Stoneflayer (Ironforge), Eladriel (Darnassus), Helene Peltskinner (Elwynn Forest). Horde: Thuwd (Orgrimmar), Mooranta (Thunder Bluff), Killian Hagey (Undercity), Rand Rhobart (Tirisfal Glades).
 
 ## Fishing
 

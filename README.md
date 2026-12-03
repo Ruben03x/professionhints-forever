@@ -61,7 +61,7 @@ To suggest a gathering zone, edit the `zones` list for the relevant row. Use the
 { 65, "Tin Vein", zones = { redridge, ashenvale, barrens, loch, wetlands } },
 ```
 
-Rank-cap destinations live in `addon.training`. Give each trainer an `npc` name and check that they teach the next rank. For Mining, Herbalism, and Skinning, the `locations` lists let the tooltip prefer a trainer in your current zone or suggest the nearest listed zone for your faction. Put the default trainer first for when map data is unavailable. Recipe-specific destinations live in `addon.recipeSources`. For recipe changes, check the source, the starting skill, and how far the recipe can give skill-ups.
+Rank-cap destinations live in `addon.training`. Give each trainer an `npc` name and check that they teach the next rank. The `locations` lists let the tooltip prefer a trainer in your current zone or suggest the nearest eligible location. Use `Alliance`, `Horde`, or `neutral` for trainers both factions can use. Put the default trainer first for when map data is unavailable. District names are optional. Recipe-specific destinations live in `addon.recipeSources`. For recipe changes, check the source, the starting skill, and how far the recipe can give skill-ups.
 
 ### Test in WoW Forever
 
@@ -80,6 +80,7 @@ Routes checked against WoW Forever build 1.60.1.71091 and Forever guides on Nove
 - The Herbalism, Skinning, Fishing, and early crafting recommendations draw from [Icy Veins' Forever profession guides](https://www.icy-veins.com/wow-forever/). First Aid uses [Wowhead's bandage route](https://www.wowhead.com/forever/guide/professions/first-aid/overview).
 - [ForeverArtisan's leveling guides](https://foreverartisan.app/guides/) cover Engineering and supplement Alchemy, Leatherworking, and Tailoring after 225. [Hardcore Helper's Forever guides](https://www.hardcorehelper.com/forever/guides) cover Enchanting.
 - Rank destinations draw from [WoW Professions' Forever trainer guides](https://www.wow-professions.com/forever), [Warcraft Tavern's Forever trainer guide](https://www.warcrafttavern.com/forever/guides/profession-trainers/), and [Wowhead's Forever Fishing guide](https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling).
+- Additional trainer candidates come from MetaForge's [trainer list, page 1](https://metaforge.app/wow-forever/database/npcs?sub=Trainer) and [page 2](https://metaforge.app/wow-forever/database/npcs?sub=Trainer&page=2). Rank eligibility and conflicting locations were checked against the Forever profession guides.
 - Trainer and recipe references include the Wowhead Forever NPC pages for [Lilyssia Nightbreeze](https://www.wowhead.com/forever/npc=5499/lilyssia-nightbreeze#teaches-recipe), [Springspindle Fizzlegear](https://www.wowhead.com/forever/npc=5174/springspindle-fizzlegear), and [Geofram Bouldertoe](https://www.wowhead.com/forever/npc=4254/geofram-bouldertoe), plus the [ForeverDB listing for Yelmak](https://www.foreverdb.app/en/forever/npcs/3347/yelmak).
 - Recipe destinations draw from Forever entry data at [Bind on Forever](https://bindonforever.com/professions), [ForeverDB](https://www.foreverdb.app/), and [Azeroth Wiki](https://azeroth.wiki/forever/).
 

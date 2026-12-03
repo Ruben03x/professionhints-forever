@@ -86,8 +86,18 @@ local function locationHint(entry, action)
 
     local faction = UnitFactionGroup("player")
     local location = entry[faction] or entry.location
-    local locations = entry.locations and entry.locations[faction]
-    if locations then
+    if entry.locations then
+        local locations = entry.locations[faction] or {}
+        if entry.locations.neutral then
+            local accessible = {}
+            for _, trainer in ipairs(locations) do
+                accessible[#accessible + 1] = trainer
+            end
+            for _, trainer in ipairs(entry.locations.neutral) do
+                accessible[#accessible + 1] = trainer
+            end
+            locations = accessible
+        end
         location = nearestLocation(locations) or location
     end
     action = action or entry.action
