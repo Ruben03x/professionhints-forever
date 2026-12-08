@@ -4,15 +4,19 @@ Open Professions in WoW Forever and hover over a skill bar to see what to craft 
 
 This is a work in progress. If you find a better recipe, skill breakpoint, gathering zone, or trainer location, [help improve a route](#contribute-a-route).
 
-## In-game demos
+## In-game examples
 
-**Professions overview**: Hover over a skill bar on the main Professions page.
+**Skinning** shows the highest beast level you can skin and suggests beasts to look for in the listed zones.
 
-![Hovering over skill bars on the main Professions page](docs/professions-overview.gif)
+![Skinning tooltip showing the current beast level limit and farming zones](docs/skinning-tooltip.png)
 
-**Crafting windows**: Hover over the skill bar inside a profession’s own window.
+**Herbalism** suggests herbs for your skill range and shows when you can gather an extra herb.
 
-![Hovering over skill bars inside individual crafting windows](docs/crafting-windows.gif)
+![Herbalism tooltip with starter herbs, the Earthroot unlock, and nearby farming zones](docs/herbalism-tooltip.png)
+
+**Mining** suggests veins and farming zones and tells you when smelting can help you level.
+
+![Mining tooltip with Small Thorium Veins, a Mithril alternative, and suggested farming zones](docs/mining-tooltip.png)
 
 ## Install
 
@@ -20,7 +24,7 @@ Extract the `ProfessionHintsForever` folder into `World of Warcraft/_forever_/In
 
 Mining shows a node, a skill target, and up to three zones. When smelting can grant skill, you also see a recommended bar to make and its own target. Smelt Iron can take you to 140, then mine to 155 to learn Smelt Gold. If you're Alliance and already in Ironforge, the tooltip points you to Geofram Bouldertoe for Smelt Gold. Gold can take you to 185. Switch back to mining for regular skill-ups from 185. The recommended switch to a bar can come after its recipe is learnable, and skill-ups can take multiple crafts per point.
 
-Herbalism, Skinning, and Fishing show what to gather, your next skill target and nearby zones. You can level Fishing in starter waters. At a skill cap, the tooltip gives a trainer, book vendor, or quest destination for your faction and includes the district or settlement where available.
+Gathering hints show what to focus on for skill-ups, the recommended skill range and suggested zones. Skinning shows the highest beast level you can skin while exploring, with farming zones if you want to make a trip. Mining and Herbalism show extra nodes and their unlock skills from the start of the bracket. You can level Fishing in starter waters. At a skill cap, the tooltip gives a trainer, book vendor, or quest destination for your faction and includes the district or settlement where available.
 
 Crafting shows a recommended recipe and an alternative where available. In your crafting window, the addon flags a recipe when the game reports that you haven't learned it. The tooltip uses a verified location or the game's own source text when available. It checks recipe status by name against the bundled English route.
 
@@ -58,7 +62,7 @@ These two Alchemy rows recommend Lesser Mana Potion at 120 and switch to Mana Po
 To suggest a gathering zone, edit the `zones` list for the relevant row. Use the zone names defined as Lua variables at the top of the file.
 
 ```lua
-{ 65, "Tin Vein", zones = { redridge, ashenvale, barrens, loch, wetlands } },
+{ 65, "Tin Veins", zones = { redridge, ashenvale, barrens, loch, wetlands } },
 ```
 
 Rank-cap destinations live in `addon.training`. Give each trainer an `npc` name and check that they teach the next rank. The `locations` lists let the tooltip prefer a trainer in your current zone or suggest the nearest eligible location. Use `Alliance`, `Horde`, or `neutral` for trainers both factions can use. Put the default trainer first for when map data is unavailable. District names are optional. Recipe-specific destinations live in `addon.recipeSources`. For recipe changes, check the source, the starting skill, and how far the recipe can give skill-ups.

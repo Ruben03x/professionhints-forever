@@ -310,8 +310,9 @@ addon.recipeSources = {
     ["Tender Wolf Steak"] = { action = "Buy the recipe", location = gadgetzan },
 }
 
--- Entries start with the minimum skill and recommended craft, node, or action.
+-- Entries start with the minimum skill, followed by a craft, node, or action when needed.
 -- The next entry's minimum is the current bracket's target.
+-- Gathering rows can also name an optional node and the skill needed to gather it.
 addon.routes = {
     [186] = { -- Mining
         -- Recommended start and end for each bar. A recipe may be learnable earlier.
@@ -323,37 +324,42 @@ addon.routes = {
             { 125, 140, "Iron" },
             { 155, 185, "Gold", trainers = { Alliance = geofram } },
         },
-        { 1, "Copper Vein", zones = { zephras, mulgore, barrens, dunMorogh, elwynn } },
-        { 65, "Tin Vein", zones = { redridge, ashenvale, barrens, loch, wetlands } },
-        { 125, "Iron Deposit", zones = { riverglades, arathi, desolace, stranglethorn, thousand, duskwood } },
-        { 175, "Mithril Deposit", zones = { hinterlands, tanaris, azshara, desolace, badlands } },
-        { 245, "Small Thorium Vein", zones = { ungoro, silithus, burning, winterspring } },
-        { 275, "Rich Thorium Vein", zones = { winterspring, eastern, azshara, silithus, burning } },
+        { 1, "Copper Veins", zones = { zephras, mulgore, barrens, dunMorogh, elwynn } },
+        { 65, "Tin Veins", zones = { redridge, ashenvale, barrens, loch, wetlands }, also = { 75, "Silver Veins" } },
+        { 125, "Iron Deposits", zones = { riverglades, arathi, desolace, stranglethorn, thousand, duskwood },
+            also = { 155, "Gold Veins" } },
+        { 175, "Mithril Deposits", zones = { hinterlands, tanaris, azshara, desolace, badlands },
+            also = { 230, "Truesilver Deposits" } },
+        { 245, "Small Thorium Veins", zones = { ungoro, silithus, burning, winterspring },
+            also = { 175, "Mithril Deposits" } },
+        { 275, "Rich Thorium Veins", zones = { winterspring, eastern, azshara, silithus, burning },
+            also = { 245, "Small Thorium Veins" } },
     },
     [182] = { -- Herbalism
-        gatherAction = "Gather ",
-        { 1, "Peacebloom / Silverleaf", zones = startingZones },
-        { 70, "Mageroyal / Briarthorn", zones = { darkshore, silverpine, loch, barrens } },
-        { 115, "Wild Steelbloom / Bruiseweed", zones = { hillsbrad, stonetalon, wetlands } },
-        { 170, "Goldthorn / Fadeleaf", zones = { arathi, stranglethorn } },
-        { 205, "Firebloom", zones = { tanaris, searing } },
-        { 230, "Sungrass", zones = { hinterlands, feralas } },
-        { 270, "Dreamfoil", zones = { eastern, felwood } },
+        { 1, "Peacebloom / Silverleaf", zones = startingZones, also = { 15, "Earthroot" } },
+        { 70, "Mageroyal / Briarthorn", zones = { darkshore, silverpine, loch, barrens },
+            also = { 85, "Stranglekelp off the coast" } },
+        { 115, "Wild Steelbloom / Bruiseweed", zones = { hillsbrad, stonetalon, wetlands },
+            also = { 125, "Kingsblood" } },
+        { 170, "Goldthorn / Fadeleaf", zones = { arathi, stranglethorn }, also = { 185, "Khadgar's Whisker" } },
+        { 205, "Firebloom", zones = { tanaris, searing }, also = { 210, "Purple Lotus near Tanaris ruins" } },
+        { 230, "Sungrass", zones = { hinterlands, feralas }, also = { 245, "Ghost Mushroom at Skulk Rock" } },
+        { 270, "Dreamfoil", zones = { eastern, felwood }, also = { 285, "Plaguebloom" } },
     },
     [393] = { -- Skinning
-        gatherAction = "Skin ",
-        { 1, "starter-zone beasts", zones = startingZones },
-        { 75, "level 16-17 beasts", zones = { barrens, loch } },
-        { 125, "level 25 beasts", zones = { hillsbrad, wetlands } },
-        { 150, "level 30 beasts", zones = { arathi, thousand } },
-        { 185, "level 37 beasts", zones = { stranglethorn, badlands, dustwallow } },
-        { 225, "level 45 beasts", zones = { tanaris, feralas } },
-        { 250, "level 50 beasts", zones = { ungoro, felwood } },
-        { 275, "level 55 beasts", zones = { western, winterspring } },
+        { 1, zones = startingZones },
+        { 75, zones = { barrens, loch } },
+        { 125, zones = { hillsbrad, wetlands } },
+        { 150, zones = { arathi, thousand } },
+        { 185, zones = { stranglethorn, badlands, dustwallow } },
+        { 225, zones = { tanaris, feralas },
+            zoneTargets = { [tanaris] = "Blisterpaw Hyenas", [feralas] = "Feral Scar Yetis" } },
+        { 250, zones = { ungoro, felwood } },
+        { 275, zones = { western, winterspring } },
     },
     [356] = { -- Fishing
-        { 1, "Fish in starter-zone waters", zones = startingZones, tip = "Use a Shiny Bauble if fish get away." },
-        { 25, "Fish in starter-zone waters", zones = startingZones },
+        { 1, "Fish in any starter-zone waters", zones = startingZones, tip = "Use a Shiny Bauble if fish get away." },
+        { 25, "Fish in any starter-zone waters", zones = startingZones },
     },
     [171] = { -- Alchemy
         { 1, "Minor Arcane Elixir" },

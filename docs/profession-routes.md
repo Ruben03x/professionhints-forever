@@ -170,14 +170,14 @@ At a trained cap of 75, 150, or 225, the tooltip shows how to unlock the next ra
 
 ## Mining
 
-| Skill | Gathering recommendation | Zones and notes |
-| --- | --- | --- |
-| 1–65 | Copper Vein | Zephras Isle, Mulgore, The Barrens, Dun Morogh, Elwynn Forest |
-| 65–125 | Tin Vein | Redridge Mountains, Ashenvale, The Barrens, Loch Modan, Wetlands |
-| 125–175 | Iron Deposit | Riverglades, Arathi Highlands, Desolace, Stranglethorn Vale, Thousand Needles, Duskwood |
-| 175–245 | Mithril Deposit | The Hinterlands, Tanaris, Azshara, Desolace, Badlands |
-| 245–275 | Small Thorium Vein | Un'Goro Crater, Silithus, Burning Steppes, Winterspring |
-| 275–300 | Rich Thorium Vein | Winterspring, Eastern Plaguelands, Azshara, Silithus, Burning Steppes |
+| Skill | Gathering recommendation | Zones | Also look for |
+| --- | --- | --- | --- |
+| 1-65 | Copper Vein | Zephras Isle, Mulgore, The Barrens, Dun Morogh, Elwynn Forest | |
+| 65-125 | Tin Vein | Redridge Mountains, Ashenvale, The Barrens, Loch Modan, Wetlands | Silver Vein from 75 |
+| 125-175 | Iron Deposit | Riverglades, Arathi Highlands, Desolace, Stranglethorn Vale, Thousand Needles, Duskwood | Gold Vein from 155 |
+| 175-245 | Mithril Deposit | The Hinterlands, Tanaris, Azshara, Desolace, Badlands | Truesilver Deposit from 230 |
+| 245-275 | Small Thorium Vein | Un'Goro Crater, Silithus, Burning Steppes, Winterspring | Mithril Deposit |
+| 275-300 | Rich Thorium Vein | Winterspring, Eastern Plaguelands, Azshara, Silithus, Burning Steppes | Small Thorium Vein |
 
 **Trainer choices** · Alliance: Gelman Stonehand (Stormwind), Geofram Bouldertoe (Ironforge), Brock Stoneseeker (Loch Modan), Dank Drizzlecut and Yarr Hammerstone (Dun Morogh), Matt Johnson (Duskwood). Horde: Makaru (Orgrimmar), Brek Stonehoof (Thunder Bluff), Brom Killian (Undercity).
 
@@ -196,30 +196,32 @@ Mine from 140 to 155, then switch to Gold if you want to keep smelting for skill
 
 ## Herbalism
 
-| Skill | Gathering recommendation | Zones and notes |
-| --- | --- | --- |
-| 1–70 | Peacebloom / Silverleaf | Shared starter zones |
-| 70–115 | Mageroyal / Briarthorn | Darkshore, Silverpine Forest, Loch Modan, The Barrens |
-| 115–170 | Wild Steelbloom / Bruiseweed | Hillsbrad Foothills, Stonetalon Mountains, Wetlands |
-| 170–205 | Goldthorn / Fadeleaf | Arathi Highlands, Stranglethorn Vale |
-| 205–230 | Firebloom | Tanaris, Searing Gorge |
-| 230–270 | Sungrass | The Hinterlands, Feralas |
-| 270–300 | Dreamfoil | Eastern Plaguelands, Felwood |
+| Skill | Gathering recommendation | Zones | Also look for |
+| --- | --- | --- | --- |
+| 1-70 | Peacebloom / Silverleaf | Shared starter zones | Earthroot from 15 |
+| 70-115 | Mageroyal / Briarthorn | Darkshore, Silverpine Forest, Loch Modan, The Barrens | Stranglekelp off the coast from 85 |
+| 115-170 | Wild Steelbloom / Bruiseweed | Hillsbrad Foothills, Stonetalon Mountains, Wetlands | Kingsblood from 125 |
+| 170-205 | Goldthorn / Fadeleaf | Arathi Highlands, Stranglethorn Vale | Khadgar's Whisker from 185 |
+| 205-230 | Firebloom | Tanaris, Searing Gorge | Purple Lotus near Tanaris ruins from 210 |
+| 230-270 | Sungrass | The Hinterlands, Feralas | Ghost Mushroom at Skulk Rock from 245 |
+| 270-300 | Dreamfoil | Eastern Plaguelands, Felwood | Plaguebloom from 285 |
 
 **Trainer choices** · Alliance: Tannysa and Shylamiir (Stormwind), Reyna Stonebranch (Ironforge), Firodren Mooncaller (Darnassus), Alma Jainrose (Redridge Mountains), Kali Healtouch (Loch Modan), Malorne Bladeleaf (Teldrassil), Telurinon Moonshadow (Wetlands), Herbalist Pomeroy (Elwynn Forest). Horde: Jandi (Orgrimmar), Komin Winterhoof (Thunder Bluff), Martha Alliestar (Undercity), Angrun (Stranglethorn Vale), Ruw (Feralas). Neutral: Flora Silverwind (Booty Bay).
 
 ## Skinning
 
-| Skill | Gathering recommendation | Zones and notes |
-| --- | --- | --- |
-| 1–75 | starter-zone beasts | Shared starter zones |
-| 75–125 | level 16–17 beasts | The Barrens, Loch Modan |
-| 125–150 | level 25 beasts | Hillsbrad Foothills, Wetlands |
-| 150–185 | level 30 beasts | Arathi Highlands, Thousand Needles |
-| 185–225 | level 37 beasts | Stranglethorn Vale, Badlands, Dustwallow Marsh |
-| 225–250 | level 45 beasts | Tanaris, Feralas |
-| 250–275 | level 50 beasts | Un'Goro Crater, Felwood |
-| 275–300 | level 55 beasts | Western Plaguelands, Winterspring |
+The tooltip shows the highest beast level you can skin while exploring, including bonuses reported by the game. The farming zones are suggestions for each skill bracket.
+
+| Skill | Good farming zones |
+| --- | --- |
+| 1-75 | Shared starter zones |
+| 75-125 | The Barrens, Loch Modan |
+| 125-150 | Hillsbrad Foothills, Wetlands |
+| 150-185 | Arathi Highlands, Thousand Needles |
+| 185-225 | Stranglethorn Vale, Badlands, Dustwallow Marsh |
+| 225-250 | Tanaris (Blisterpaw Hyenas), Feralas (Feral Scar Yetis) |
+| 250-275 | Un'Goro Crater, Felwood |
+| 275-300 | Western Plaguelands, Winterspring |
 
 **Trainer choices** · Alliance: Maris Granger (Stormwind), Balthus Stoneflayer (Ironforge), Eladriel (Darnassus), Helene Peltskinner (Elwynn Forest). Horde: Thuwd (Orgrimmar), Mooranta (Thunder Bluff), Killian Hagey (Undercity), Rand Rhobart (Tirisfal Glades).
 

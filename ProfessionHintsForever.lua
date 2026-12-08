@@ -1,5 +1,9 @@
 local _, addon = ...
 local MAX_SKILL = 300
+local SKINNING = 393
+local FISHING = 356
+local COOKING = 185
+local FIRST_AID = 129
 
 -- Find the active row in a profession's route. The next row's starting skill is
 -- the target. The last row targets MAX_SKILL.
@@ -116,8 +120,12 @@ local function locationHint(entry, action)
     return ("%s in %s."):format(action, name)
 end
 
+local function addGoldLine(text)
+    GameTooltip:AddLine(text, 1, 0.82, 0.37)
+end
+
 -- Add destinations from the shared zone list for this skill bracket.
-local function showZones(bracket)
+local function showZones(bracket, heading)
     local maxZones = 3
     local zones = bracket.zones
     -- Fall back to the route order if the player position is unavailable or sorting fails.
@@ -125,19 +133,47 @@ local function showZones(bracket)
     if not ok then
         ordered = nil
     end
+    GameTooltip:AddLine(" ")
+    addGoldLine(heading or "Good farming zones")
     for index = 1, math.min(#zones, maxZones) do
         local zone = ordered and ordered[index]
-        local name = mapName(zone and zone.mapID or zones[index])
+        local mapID = zone and zone.mapID or zones[index]
+        local name = mapName(mapID)
         if zone and zone.otherContinent then
             name = name .. " (other continent)"
+        end
+        local target = bracket.zoneTargets and bracket.zoneTargets[mapID]
+        if target then
+            name = name .. " — " .. target
         end
         GameTooltip:AddLine(name, 0.92, 0.92, 0.92)
     end
 end
 
--- Add a mining target, gathering zones, and the current or upcoming smelting step.
--- The mining target can stop at the next recommended smelting step.
-local function showMining(bracket, skill, target, cap, smelting)
+local function showGatheringTarget(bracket, action)
+    GameTooltip:AddLine(("%s %s."):format(action, bracket[2]), 0.92, 0.92, 0.92, true)
+    if bracket.also then
+        local skill, node = unpack(bracket.also)
+        GameTooltip:AddLine(("Also %s %s from %d."):format(action:lower(), node, skill), 0.92, 0.92, 0.92, false)
+    end
+end
+
+local function showSkinning(effectiveSkill)
+    -- Below 100 skill, levels 11-19 unlock every 10 points. Level 20 starts the 5-point rule.
+    local beastLevel = effectiveSkill < 100 and 10 + math.floor(effectiveSkill / 10)
+        or math.min(60, math.floor(effectiveSkill / 5))
+    GameTooltip:AddLine(("Skin beasts up to level %d while exploring."):format(beastLevel), 0.92, 0.92, 0.92)
+end
+
+local function showFishing(bracket)
+    GameTooltip:AddLine(bracket[2] .. ".", 0.92, 0.92, 0.92, true)
+    if bracket.tip then
+        GameTooltip:AddLine(bracket.tip, 0.8, 0.8, 0.8, true)
+    end
+end
+
+-- Add the mining recommendation and the current or upcoming smelting step.
+local function showMining(bracket, skill, cap, smelting)
     local switchSkill, smeltTo, barName, trainers
     for _, option in ipairs(smelting) do
         local stepTarget = option[2]
@@ -147,12 +183,7 @@ local function showMining(bracket, skill, target, cap, smelting)
         end
     end
 
-    local mineTo = math.min(target, cap)
-    if switchSkill and skill < switchSkill then
-        mineTo = math.min(mineTo, switchSkill)
-    end
-    GameTooltip:AddLine(("Mine %s to %d"):format(bracket[2], mineTo), 1, 0.82, 0.37)
-    showZones(bracket)
+    showGatheringTarget(bracket, "Mine")
 
     if not switchSkill then
         GameTooltip:AddLine("Smelting skill-ups end at 185.", 0.8, 0.8, 0.8)
@@ -204,17 +235,19 @@ end
 
 -- Add the crafting recommendation and any available alternative or rod hint.
 -- Check recipe knowledge and show acquisition hints inside the crafting window.
-local function showCrafting(bracket, skill, target, inCraftingPage)
+local function showCrafting(id, bracket, skill, inCraftingPage)
     local name, alternative = bracket[2], bracket.alternative
     if alternative and alternative.from and skill < alternative.from then
         alternative = nil
     end
 
-    GameTooltip:AddLine(("Next target %d"):format(target), 0.7, 0.7, 0.7)
-    GameTooltip:AddLine(name, 1, 0.82, 0.37)
-    if bracket.rod then
-        GameTooltip:AddLine(("Make a %s if you need one."):format(bracket.rod), 0.8, 0.8, 0.8, true)
+    local recommendation = name
+    if id == COOKING then
+        recommendation = ("Cook %s."):format(name)
+    elseif id == FIRST_AID then
+        recommendation = ("Make %ss."):format(name)
     end
+    GameTooltip:AddLine(recommendation, 0.92, 0.92, 0.92, true)
 
     local recipe, alternativeRecipe
     if inCraftingPage then
@@ -222,6 +255,18 @@ local function showCrafting(bracket, skill, target, inCraftingPage)
     end
 
     local primaryUnlearned = recipe and recipe.learned == false
+    local alternativeLearned = alternativeRecipe and alternativeRecipe.learned
+    -- If the alternative's status is unknown, show it only when the primary
+    -- recipe isn't known to be unlearned. The overview doesn't check either recipe.
+    local showAlternative = alternative
+        and (alternativeLearned == true or (not primaryUnlearned and alternativeLearned ~= false))
+
+    if bracket.rod or primaryUnlearned or showAlternative then
+        GameTooltip:AddLine(" ")
+    end
+    if bracket.rod then
+        GameTooltip:AddLine(("Make a %s if you need one."):format(bracket.rod), 0.8, 0.8, 0.8, true)
+    end
     if primaryUnlearned then
         local entry = addon.recipeSources[name]
         local source
@@ -235,22 +280,22 @@ local function showCrafting(bracket, skill, target, inCraftingPage)
         GameTooltip:AddLine(source or "Recipe unlearned.", 0.8, 0.8, 0.8, true)
     end
 
-    local alternativeLearned = alternativeRecipe and alternativeRecipe.learned
-    -- If the alternative's status is unknown, show it only when the primary
-    -- recipe isn't known to be unlearned. The overview doesn't check either recipe.
-    local showAlternative = alternative
-        and (alternativeLearned == true or (not primaryUnlearned and alternativeLearned ~= false))
     if showAlternative then
         local note = alternative[2] and (" " .. alternative[2]) or ""
-        GameTooltip:AddLine(("Alternative · %s%s."):format(alternative[1], note), 0.8, 0.8, 0.8, true)
+        local label = id == COOKING and "Or cook " or "Alternative · "
+        GameTooltip:AddLine(("%s%s%s."):format(label, alternative[1], note), 0.8, 0.8, 0.8, true)
     end
+end
+
+local function addBracketLine(bracket, target)
+    addGoldLine(("Hints for level %d–%d"):format(bracket[1], target))
 end
 
 local rankAfterCap = { [75] = "Journeyman", [150] = "Expert", [225] = "Artisan" }
 
 -- Show the hint for the hovered skill bar. The cap is the current trained rank's
 -- limit. At that cap, show where to unlock the next rank until the player reaches MAX_SKILL.
-local function showHint(bar, id, name, skill, cap, inCraftingPage)
+local function showHint(bar, id, name, skill, cap, inCraftingPage, skillModifier)
     local route = addon.routes[id]
     if not route or not skill or not cap or skill < 1 or cap < 1 then
         return
@@ -265,7 +310,7 @@ local function showHint(bar, id, name, skill, cap, inCraftingPage)
     else
         GameTooltip:SetOwner(bar, "ANCHOR_RIGHT")
     end
-    GameTooltip:AddLine(("%s %d / %d"):format(name, skill, cap), 1, 0.82, 0.37)
+    addGoldLine(("%s %d / %d"):format(name, skill, cap))
 
     if skill >= MAX_SKILL then
         GameTooltip:AddLine("Maximum skill reached.", 0.92, 0.92, 0.92)
@@ -276,17 +321,21 @@ local function showHint(bar, id, name, skill, cap, inCraftingPage)
         local action = (entry and entry.action) or (rank and ("Train %s %s"):format(rank, name))
         local hint = locationHint(entry, action or "Train the next rank")
         GameTooltip:AddLine(hint, 0.92, 0.92, 0.92, true)
-    elseif route.smelting then
-        showMining(bracket, skill, target, cap, route.smelting)
     elseif bracket.zones then
-        local action = route.gatherAction or ""
-        GameTooltip:AddLine(("%s%s to %d"):format(action, bracket[2], math.min(target, cap)), 1, 0.82, 0.37)
-        showZones(bracket)
-        if bracket.tip then
-            GameTooltip:AddLine(bracket.tip, 0.8, 0.8, 0.8, true)
+        addBracketLine(bracket, target)
+        if route.smelting then
+            showMining(bracket, skill, cap, route.smelting)
+        elseif id == SKINNING then
+            showSkinning(skill + (skillModifier or 0))
+        elseif id == FISHING then
+            showFishing(bracket)
+        else
+            showGatheringTarget(bracket, "Gather")
         end
+        showZones(bracket, id == FISHING and "Nearby spots" or nil)
     else
-        showCrafting(bracket, skill, math.min(target, cap), inCraftingPage)
+        addBracketLine(bracket, target)
+        showCrafting(id, bracket, skill, inCraftingPage)
     end
     GameTooltip:Show()
 end
@@ -315,14 +364,14 @@ local function hookBar(bar, readSkill)
     hooked[bar] = true
 end
 
--- Read the profession ID, name, skill, and trained cap for a slot on the overview page.
+-- Read the profession and its skill, cap, and bonus for a slot on the overview page.
 local function readBookSkill(index)
     local profession = select(index, GetProfessions())
     if not profession then
         return
     end
-    local name, _, rank, cap, _, _, id = GetProfessionInfo(profession)
-    return id, name, rank, cap
+    local name, _, rank, cap, _, _, id, skillModifier = GetProfessionInfo(profession)
+    return id, name, rank, cap, false, skillModifier
 end
 
 -- Read the same values for the open crafting window. Use the parent profession
@@ -330,7 +379,8 @@ end
 local function readCraftingSkill()
     local info = Professions.GetProfessionInfo()
     if info then
-        return info.parentProfessionID or info.professionID, info.displayName, info.skillLevel, info.maxSkillLevel, true
+        local id = info.parentProfessionID or info.professionID
+        return id, info.displayName, info.skillLevel, info.maxSkillLevel, true, info.skillModifier
     end
 end
 
